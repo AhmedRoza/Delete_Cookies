@@ -1,0 +1,13 @@
+{
+  "manifest_version": 2,
+  "name": "Delete cookies full",
+  "version": "2.2.0",
+  "description": "Clears cookies and site data when you leave a site or close its tab. Per-site or all-sites mode, whitelist, greylist, cookie inspector and cookies.txt export.",
+  "browser_specific_settings": { "gecko": { "id": "cookie-sweeper-pro@roza", "strict_min_version": "113.0" } },
+  "permissions": ["cookies", "browsingData", "tabs", "storage", "history", "downloads", "clipboardWrite", "<all_urls>"],
+  "background": { "scripts": ["common.js", "background.js"] },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "browser_action": { "default_title": "Delete cookies full", "default_popup": "popup.html", "default_icon": "icons/icon.png" },
+  "commands": { "_execute_browser_action": { "suggested_key": { "default": "Ctrl+Shift+X" }, "description": "Open Delete cookies full" } },
+  "icons": { "48": "icons/icon.png", "96": "icons/icon.png" }
+}
