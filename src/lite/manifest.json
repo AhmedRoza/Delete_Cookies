@@ -1,0 +1,13 @@
+{
+  "manifest_version": 2,
+  "name": "Delete cookies lite",
+  "version": "1.2.0",
+  "description": "Clears cookies and site data of the sites you list, when you leave them or close their tab.",
+  "browser_specific_settings": { "gecko": { "id": "cookie-sweeper@roza", "strict_min_version": "79.0" } },
+  "permissions": ["cookies", "browsingData", "tabs", "storage", "history", "clipboardWrite", "<all_urls>"],
+  "background": { "scripts": ["background.js"] },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "browser_action": { "default_title": "Delete cookies lite", "default_popup": "popup.html", "default_icon": "icons/icon.png" },
+  "commands": { "wipe-current": { "suggested_key": { "default": "Ctrl+Shift+X" }, "description": "امسح الموقع الحالي (لو في القائمة)" } },
+  "icons": { "48": "icons/icon.png", "96": "icons/icon.png" }
+}
