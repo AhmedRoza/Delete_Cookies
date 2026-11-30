@@ -1,0 +1,53 @@
+{
+  "manifest_version": 2,
+  "name": "Delete Cookies Android",
+  "version": "2026.1.0.0",
+  "description": "Clears cookies and site data of chosen sites when you leave them or close their tab. Lite and Full modes. Built for Firefox for Android.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cookie-sweeper-android@roza",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  },
+  "permissions": [
+    "cookies",
+    "browsingData",
+    "tabs",
+    "storage",
+    "downloads",
+    "clipboardWrite",
+    "alarms",
+    "notifications",
+    "<all_urls>"
+  ],
+  "background": {
+    "scripts": [
+      "common.js",
+      "background.js"
+    ]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_action": {
+    "default_title": "Delete Cookies Android",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.png",
+      "96": "icons/icon-96.png"
+    }
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Delete Cookies Chrome Full</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="box">
+<h1 class="hd"><span class="logo"><img src="icons/icon-48.png" alt=""></span>Delete Cookies Chrome Full</h1><p>بيمسح المواقع اللي في قايمة المسح لما تسيبها أو تقفل تبويبها. باقي المواقع ما بتتلمسش، إلا لو شغّلت خيار "كل المواقع".</p>
+<section><h2>الإعدادات العامة</h2>
+<label><input type="checkbox" id="en"> تشغيل المسح التلقائي</label>
+<label><input type="checkbox" id="anim"> أنيميشن الأيقونة في شريط الأدوات لما يحصل مسح</label>
+<label><input type="checkbox" id="wall"> مسح كل المواقع لما أسيبها أو أقفل تبويبها (ما عدا القايمة البيضاء)</label>
+<p>لو شغّلتها هتتمسح كوكيز أي موقع تسيبه، ومش هتتسجل دخول تاني في أي موقع مش في القايمة البيضاء. الرمادية بتفضل طول الجلسة وتتمسح لما تقفل المتصفح.</p>
+<label>اتأخر قبل المسح (0 = فورًا): <input type="number" id="delay" min="0"> <select id="dunit"><option value="s">ثواني</option><option value="m">دقايق</option></select></label>
+<p>لو قفلت التاب بالغلط ورجعت للموقع قبل المدة دي، المسح بيتلغي. في كروم أقل مدة مؤقت 30 ثانية (حد من chrome.alarms)، فأي رقم أقل بيتعامل كـ30 ثانية.</p><div class="msg" id="gmsg"></div></section>
+
+<section><h2>قايمة المسح (امسح لما تسيب الموقع)</h2>
+<div class="row"><input type="text" id="in-sites" placeholder="example.com"><button id="add-sites">إضافة</button></div>
+<ul id="ls-sites"></ul>
+<div class="row"><button class="s" id="wipeall">امسح كل المواقع المحددة دلوقتي</button></div><div class="msg" id="msg-sites"></div></section>
+
+<section><h2>القايمة البيضاء (ما تتمسحش أبدًا)</h2><p>مواقع تفضل مسجل دخول فيها: إيميل، دراسة، شغل. أقوى من أي قايمة تانية.</p>
+<div class="row"><input type="text" id="in-whitelist" placeholder="mail.google.com"><button id="add-whitelist">إضافة</button></div><ul id="ls-whitelist"></ul></section>
+
+<section><h2>القايمة الرمادية (تفضل طول الجلسة، وتتمسح لما تقفل المتصفح)</h2>
+<div class="row"><input type="text" id="in-greylist" placeholder="example.com"><button id="add-greylist">إضافة</button></div><ul id="ls-greylist"></ul>
+<p>المسح بيحصل لما تقفل آخر نافذة، أو أول ما تفتح المتصفح تاني لو القفل ما كملش.</p></section>
+
+<section><h2>كوكيز الجهات اللي مزرتهاش (اليتيمة)</h2>
+<p>بتقارن كل كوكيز المتصفح بالتبويبات المفتوحة وسجل التصفح، وتمسح اللي دومينه ما زرتوش خلال المدة. البيضاء والمقفولة ما بتتلمسش. ممكن تمسح تسجيل دخول مواقع قديمة.</p>
+<label>المدة بالأيام: <input type="number" id="odays" min="1" max="365"></label>
+<label><input type="checkbox" id="oauto"> نفّذ تلقائيًا كل ما أفتح المتصفح</label>
+<button class="s" id="oscan">فحص (من غير مسح)</button><button id="oclean">امسح اليتيمة</button><div class="msg" id="omsg"></div><ul id="olist"></ul></section>
+
+<section><h2>تصدير كوكيز موقع (Netscape cookies.txt لبرامج التحميل)</h2>
+<p>لبرنامج زي yt-dlp: <span dir="ltr">--cookies cookies-site.txt</span>. الملف فيه جلسات تسجيل دخولك، ما تشاركهوش مع حد.</p>
+<div class="row"><input type="text" id="ex-site" placeholder="instagram.com"><button id="ex-go">تصدير ملف</button><button class="s" id="ex-copy">نسخ</button></div><div class="msg" id="exmsg"></div></section>
+
+<section><h2>نسخ احتياطي للإعدادات (JSON)</h2>
+<button class="s" id="sexp">تصدير الإعدادات</button><button class="s" id="simp">استيراد إعدادات</button><input type="file" id="sfile" accept=".json" hidden><div class="msg" id="smsg"></div></section>
+
+<section><h2>السجل (آخر 100 مسح)</h2><button class="s" id="clog">مسح السجل</button><ul id="log"></ul></section>
+<p class="m">اختصار Ctrl+Shift+X يفتح القايمة السريعة.</p></div>
+<script src="common.js"></script><script src="options.js"></script></body></html>

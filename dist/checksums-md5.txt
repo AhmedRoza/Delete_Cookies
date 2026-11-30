@@ -1,0 +1,5 @@
+9a86418f465b3ecc677bbb3c657009a7  delete-cookies-android-2026.1.0.0.xpi
+d871405ed0dc2a61df73ab4ede558b37  delete-cookies-chrome-full-2026.1.0.0.zip
+c5f3bcb17d71f9f825566f2d15ee008f  delete-cookies-chrome-lite-2026.1.0.0.zip
+438ead4075c8eda2233596606df9a9d1  delete-cookies-full-2026.1.0.0.xpi
+889f773de5516070542e2f8adad90ef9  delete-cookies-lite-2026.1.0.0.xpi

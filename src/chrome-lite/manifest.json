@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Delete Cookies Chrome Lite",
+  "version": "2026.1.0.0",
+  "minimum_chrome_version": "120",
+  "description": "Clears cookies and site data of the sites you list, when you leave them or close their tab.",
+  "permissions": ["cookies", "browsingData", "tabs", "storage", "history", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "action": { "default_title": "Delete Cookies Chrome Lite", "default_popup": "popup.html", "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" } },
+  "commands": { "wipe-current": { "suggested_key": { "default": "Ctrl+Shift+X" }, "description": "Wipe the current site (if it is on the list)" } },
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
+}
