@@ -20,7 +20,7 @@ It ships as five open-source builds, one per browser family. The complete source
 
 <p align="center">
   <a href="https://addons.mozilla.org/en-US/firefox/addon/delete-cookies-full/">
-    <img src="assets/amo-button.png" alt="Get the Add-on for Firefox" width="172">
+    <img src="assets/amo-button.svg" alt="Get the Add-on for Firefox" width="190">
   </a>
 </p>
 
