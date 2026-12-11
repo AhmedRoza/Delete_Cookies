@@ -11,11 +11,18 @@
   <img alt="Interface" src="https://img.shields.io/badge/interface-Arabic-2a2f38?style=for-the-badge">
   <img alt="Data collected" src="https://img.shields.io/badge/data%20collected-none-2ea043?style=for-the-badge">
   <img alt="Release" src="https://img.shields.io/github/v/release/AhmedRoza/Delete_Cookies?style=for-the-badge&color=d33">
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/delete-cookies-full/"><img alt="Firefox Add-ons" src="https://img.shields.io/badge/Firefox%20Add--ons-install-d33?style=for-the-badge&logo=firefoxbrowser&logoColor=white"></a>
 </p>
 
 **Delete cookies** removes the cookies and site data of a website the moment you leave it or close its tab. You decide which sites: a list of chosen sites, or every site except the ones you protect. Everything runs locally in your browser. Nothing is sent anywhere, and nothing is collected.
 
 It ships as five open-source builds, one per browser family. The complete source of every build is in this repository, in `src/`, one folder per build. The interface is in Arabic, right to left.
+
+<p align="center">
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/delete-cookies-full/">
+    <img src="assets/amo-button.png" alt="Get the Add-on for Firefox" width="172">
+  </a>
+</p>
 
 ## Download
 
