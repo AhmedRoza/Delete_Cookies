@@ -1,39 +1,84 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Delete Cookies Full</title><link rel="stylesheet" href="style.css"></head>
 <body><div class="box">
-<h1 class="hd"><span class="logo"><img src="icons/icon-48.png" alt=""></span>Delete Cookies Full</h1><p>بيمسح المواقع اللي في قايمة المسح لما تسيبها أو تقفل تبويبها. باقي المواقع ما بتتلمسش، إلا لو شغّلت خيار "كل المواقع".</p>
-<section><h2>الإعدادات العامة</h2>
-<label><input type="checkbox" id="en"> تشغيل المسح التلقائي</label>
-<label><input type="checkbox" id="anim"> أنيميشن الأيقونة في شريط الأدوات لما يحصل مسح</label>
-<label><input type="checkbox" id="wall"> مسح كل المواقع لما أسيبها أو أقفل تبويبها (ما عدا القايمة البيضاء)</label>
-<p>لو شغّلتها هتتمسح كوكيز أي موقع تسيبه، ومش هتتسجل دخول تاني في أي موقع مش في القايمة البيضاء. الرمادية بتفضل طول الجلسة وتتمسح لما تقفل المتصفح.</p>
-<label>اتأخر قبل المسح (0 = فورًا): <input type="number" id="delay" min="0"> <select id="dunit"><option value="s">ثواني</option><option value="m">دقايق</option></select></label>
-<p>لو قفلت التاب بالغلط ورجعت للموقع قبل المدة دي، المسح بيتلغي.</p><div class="msg" id="gmsg"></div></section>
+<h1 class="hd"><span class="logo"><img src="icons/icon-48.png" alt=""></span>Delete Cookies Full</h1><p data-i18n="intro">بيمسح المواقع اللي في قايمة المسح لما تسيبها أو تقفل تبويبها. باقي المواقع ما بتتلمسش، إلا لو شغّلت خيار "كل المواقع".</p>
+<div class="undo" id="undobox" hidden><button id="undoBtn" data-i18n="undoBtn" data-i18n-tip="tipUndo" title="بيرجّع الكوكيز اللي اتمسحت في آخر مسح، لمدة 30 ثانية بس.">رجّع آخر مسح</button><span class="m" id="undoinfo"></span></div>
 
-<section><h2>قايمة المسح (امسح لما تسيب الموقع)</h2>
-<div class="row"><input type="text" id="in-sites" placeholder="example.com"><button id="add-sites">إضافة</button></div>
-<ul id="ls-sites"></ul>
-<div class="row"><button class="s" id="wipeall">امسح كل المواقع المحددة دلوقتي</button></div><div class="msg" id="msg-sites"></div></section>
+<section><h2 data-i18n="secGeneral">الإعدادات العامة</h2>
+<div class="row">
+<label><span data-i18n="langLabel">اللغة</span> <select id="lang" data-i18n-tip="tipLang" title="اللغة بتغيّر كل الكلام في البرنامج، والاتجاه بيتقلب معاها."><option value="ar">العربية</option><option value="en">English</option></select></label>
+<label><span data-i18n="themeLabel">الشكل</span> <select id="theme" data-i18n-tip="tipTheme" title="الشكل بيغيّر الورق بس، مش أي إعداد."><option value="auto" data-i18n="themeAuto">تلقائي</option><option value="light" data-i18n="themeLight">نهاري</option><option value="dark" data-i18n="themeDark">ليلي</option></select></label>
+</div>
+<p class="hint" data-i18n="hLangTheme">اللغة بتغيّر كل الكلام في البرنامج، والاتجاه بيتقلب معاها. الشكل بيغيّر الورق بس، مش أي إعداد.</p>
+<div class="panel" id="pausebox">
+<div class="panelhead"><span data-i18n="pauseLabel">إيقاف مؤقت للمسح التلقائي</span><span class="state" id="pausestate" data-i18n-tip="tipPauseState" title="الحالة دلوقتي: شغال، أو واقف ولحد إمتى."></span></div>
+<div class="row"><button class="s" id="pause-h" data-i18n="pauseHour" data-i18n-tip="tipPauseHour" title="بيوقف المسح ساعة واحدة، وبعدها يرجع لوحده.">ساعة</button><button class="s" id="pause-t" data-i18n="pauseTomorrow" data-i18n-tip="tipPauseTomorrow" title="بيوقف المسح لبكرة الصبح.">لبكرة</button><button class="s" id="pause-f" data-i18n="pauseForever" data-i18n-tip="tipPauseForever" title="بيفضل واقف لحد ما تدوس شغّله تاني.">لحد ما أشغّله</button><button id="pause-r" data-i18n="pauseResume" data-i18n-tip="tipPauseResume" title="بيرجّع المسح التلقائي على طول." hidden>شغّله تاني</button></div>
+<p class="hint" data-i18n="hPause">الإيقاف بيوقف المسح التلقائي بس. لو دست مسح بنفسك بيمسح عادي.</p>
+</div>
+<div class="panel" id="presetbox">
+<div class="panelhead"><span data-i18n="presetLabel">المستوى الجاهز</span><span class="state" id="presetnow"></span></div>
+<div class="row"><button class="s" id="p-strict" data-i18n="presetStrict" data-i18n-tip="tipPresetStrict" title="بيمسح كل موقع تسيبه، وينضّف اليتيمة كل ما تفتح المتصفح، وبيشتغل لما تسيب الجهاز.">صارم</button><button class="s" id="p-balanced" data-i18n="presetBalanced" data-i18n-tip="tipPresetBalanced" title="بيمسح المواقع اللي في القايمة بس، من غير مسح كل المواقع.">متوازن</button><button class="s" id="p-relaxed" data-i18n="presetRelaxed" data-i18n-tip="tipPresetRelaxed" title="بيمسح الكوكيز بس، وبيسيب اليتيمة 30 يوم.">مرتاح</button></div>
+<p class="hint" data-i18n="hPreset">المستوى الجاهز بيظبط كام إعداد مرة واحدة، وتقدر تغيّر أي حاجة بعده براحتك.</p>
+<p class="m" id="presetdesc"></p>
+</div>
+<label><input type="checkbox" id="en" data-i18n-tip="tipEnabled" title="المفتاح الرئيسي للمسح التلقائي كله."> <span data-i18n="lblEnabled">تشغيل المسح التلقائي</span></label>
+<p class="hint" data-i18n="hEnabled">المفتاح الرئيسي. لو قفلته مفيش مسح تلقائي خالص، لا بالقوايم ولا بالوقت.</p>
+<label><input type="checkbox" id="anim" data-i18n-tip="tipAnim" title="حركة صغيرة في أيقونة الشريط بعد كل مسح."> <span data-i18n="lblAnim">أنيميشن الأيقونة في شريط الأدوات لما يحصل مسح</span></label>
+<p class="hint" data-i18n="hAnim">حركة صغيرة في أيقونة الشريط بعد كل مسح. لو قلبتها، الأيقونة بتفضل ثابتة وخلاص.</p>
+<label><input type="checkbox" id="wall" data-i18n-tip="tipWipeAll" title="بيمسح أي موقع تسيبه، حتى اللي مش في القايمة."> <span data-i18n="lblWipeAll">مسح كل المواقع لما أسيبها أو أقفل تبويبها (ما عدا القايمة البيضاء)</span></label>
+<p data-i18n="pWipeAllWarn">لو شغّلتها هتتمسح كوكيز أي موقع تسيبه، ومش هتتسجل دخول تاني في أي موقع مش في القايمة البيضاء. الرمادية بتفضل طول الجلسة وتتمسح لما تقفل المتصفح.</p>
+<label><span data-i18n="delayLabel">اتأخر قبل المسح (0 = فورًا):</span> <input type="number" id="delay" min="0" data-i18n-tip="tipDelay" title="مهلة قبل المسح، بالوحدة اللي جنبها."> <select id="dunit" data-i18n-tip="tipDelayUnit" title="الوحدة: ثواني أو دقايق."><option value="s" data-i18n="unitS">ثواني</option><option value="m" data-i18n="unitM">دقايق</option></select></label>
+<p data-i18n="pDelayHint">لو قفلت التاب بالغلط ورجعت للموقع قبل المدة دي، المسح بيتلغي.</p>
+<label><input type="checkbox" id="idleclean" data-i18n-tip="tipIdle" title="بيتمسح كل موقع في القايمة لما الجهاز يقعد ساكت."> <span data-i18n="lblIdle">امسح لما أسيب الجهاز ساكت</span></label>
+<label><span data-i18n="idleLabel">بعد كام ثانية سكون:</span> <input type="number" id="idlesec" min="15" max="3600" data-i18n-tip="tipIdleSec" title="المدة اللي الجهاز لازم يقعدها ساكت قبل ما يمسح."></label>
+<p data-i18n="pIdleHint">بيتمسح كل موقع في قايمة المسح أو الرمادية مش مفتوح في تاب، وبيتجاهل القايمة البيضاء والمقفول.</p>
+<div class="msg" id="gmsg"></div></section>
 
-<section><h2>القايمة البيضاء (ما تتمسحش أبدًا)</h2><p>مواقع تفضل مسجل دخول فيها: إيميل، دراسة، شغل. أقوى من أي قايمة تانية.</p>
-<div class="row"><input type="text" id="in-whitelist" placeholder="mail.google.com"><button id="add-whitelist">إضافة</button></div><ul id="ls-whitelist"></ul></section>
+<section><h2 data-i18n="secRules">جدول القواعد</h2>
+<div class="row"><input type="text" id="in-site" placeholder="example.com" data-i18n-tip="tipAddSite" title="الدومين اللي عايز تضيفه. لو حطيت * في الأول، بتغطي كل الدومينات الفرعية."><button id="add-site" data-i18n="addBtn" data-i18n-tip="tipAddBtn" title="بيضيف الموقع للقايمة اللي هتلاقيه في الجدول تحت.">إضافة</button></div>
+<p class="hint" data-i18n="hAdd">اكتب الدومين واضغط إضافة. لو حطيت * في الأول، بتغطي كل الدومينات الفرعية.</p>
+<div class="row"><input type="text" id="q-rules" data-i18n-ph="searchRules" placeholder="بحث في المواقع" data-i18n-tip="tipSearchRules" title="بيفلتر الجدول بالاسم بس، مش بيغيّر أي قاعدة."></div>
+<p class="hint" data-i18n="hSearch">بحث بيفلتر الجدول بالاسم بس، مش بيغيّر أي قاعدة.</p>
+<div class="conflict" id="conflicts" hidden></div>
+<div class="tablewrap"><table class="rules"><thead><tr><th data-i18n="thSite" data-i18n-tip="tipThSite" title="اسم الموقع زي ما اتسجل.">الموقع</th><th data-i18n="thLevel" data-i18n-tip="tipThLevel" title="المستوى: يمسح، رمادي، محمي، أو مش متسجل.">المستوى</th><th data-i18n="thType" data-i18n-tip="tipThType" title="النوع: كوكيز بس، أو الكوكيز وتخزين الموقع، أو كل حاجة.">النوع</th><th data-i18n="thDelay" data-i18n-tip="tipThDelay" title="تأخير خاص بالموقع ده بالدقايق.">تأخير (د)</th><th data-i18n="thLock" data-i18n-tip="tipThLock" title="قفل الموقع بيمنع مسحه خالص.">مقفول</th><th data-i18n="thActions" data-i18n-tip="tipThActions" title="امسح الموقع ده دلوقتي، أو شيله من كل القوايم.">إجراء</th></tr></thead><tbody id="rules-body"></tbody></table></div>
+<p class="hint" data-i18n="hTable">سطر لكل موقع. المستوى بيقول هيتعمل إيه، النوع بيقول هيتشال إيه، والتأخير والقفل بيخصوا الموقع ده لوحده.</p>
+<div class="row"><button class="s" id="wipeall" data-i18n="btnWipeAll" data-i18n-tip="tipWipeSelected" title="بيمسح كل المواقع اللي في القايمة دلوقتي، من غير ما تستنى حد يسيبها.">امسح كل المواقع المحددة دلوقتي</button></div><div class="msg" id="msg-rules"></div>
+<h3 data-i18n="secRulesText">تصدير واستيراد القواعد كنص</h3>
+<p data-i18n="pRulesHint">سطر لكل موقع، وبعده اختياري: white أو grey. من غير كلمة = قايمة المسح. السطور اللي تبدأ بـ # بتتجاهل.</p>
+<textarea id="rulestext" rows="7" spellcheck="false" placeholder="example.com&#10;*.example.com&#10;mail.google.com  white" data-i18n-tip="tipRulesText" title="صيغة نصية للقواعد: سطر لكل موقع، وبعده اختياري white أو grey."></textarea>
+<div class="row"><button class="s" id="rules-export" data-i18n="btnRulesExport" data-i18n-tip="tipRulesExport" title="بيحط القواعد الحالية في الصندوق كنص، عشان تعدّله أو تحتفظ بيه.">حط القواعد في الصندوق</button><button id="rules-apply" data-i18n="btnRulesApply" data-i18n-tip="tipRulesApply" title="بيقرا الصندوق ويطبّق اللي فيه، وبيقول لك السطور اللي مش مفهومة.">طبّق النص</button></div>
+<div class="msg" id="msg-text"></div></section>
 
-<section><h2>القايمة الرمادية (تفضل طول الجلسة، وتتمسح لما تقفل المتصفح)</h2>
-<div class="row"><input type="text" id="in-greylist" placeholder="example.com"><button id="add-greylist">إضافة</button></div><ul id="ls-greylist"></ul>
-<p>المسح بيحصل لما تقفل آخر نافذة، أو أول ما تفتح المتصفح تاني لو القفل ما كملش.</p></section>
+<section><h2 data-i18n="secOrphan">كوكيز الجهات اللي مزرتهاش (اليتيمة)</h2>
+<p data-i18n="pOrphan">بتقارن كل كوكيز المتصفح بالتبويبات المفتوحة وسجل التصفح، وتمسح اللي دومينه ما زرتوش خلال المدة. البيضاء والمقفولة ما بتتلمسش. ممكن تمسح تسجيل دخول مواقع قديمة.</p>
+<label><span data-i18n="odaysLabel">المدة بالأيام:</span> <input type="number" id="odays" min="1" max="365" data-i18n-tip="tipOrphanDays" title="الكوكي اللي دومينه ما اتزارش خلال المدة دي بيتحسب يتيم."></label>
+<label><input type="checkbox" id="oauto" data-i18n-tip="tipOrphanAuto" title="بيفحص ويمسح لوحده كل ما تفتح المتصفح."> <span data-i18n="lblOauto">نفّذ تلقائيًا كل ما أفتح المتصفح</span></label>
+<button class="s" id="oscan" data-i18n="btnScan" data-i18n-tip="tipScan" title="فحص بيعرض اللي هيتشال من غير ما يمسح حاجة.">فحص (من غير مسح)</button><button id="oclean" data-i18n="btnClean" data-i18n-tip="tipClean" title="بيمسح اليتيمة فعلاً. البيضاء والمقفولة ما بتتلمسش.">امسح اليتيمة</button><div class="msg" id="omsg"></div>
+<p class="hint" data-i18n="hOrphanList">المواقع اللي اتلقى لها كوكيز يتيمة، واحد في كل سطر.</p>
+<ul id="olist"></ul></section>
 
-<section><h2>كوكيز الجهات اللي مزرتهاش (اليتيمة)</h2>
-<p>بتقارن كل كوكيز المتصفح بالتبويبات المفتوحة وسجل التصفح، وتمسح اللي دومينه ما زرتوش خلال المدة. البيضاء والمقفولة ما بتتلمسش. ممكن تمسح تسجيل دخول مواقع قديمة.</p>
-<label>المدة بالأيام: <input type="number" id="odays" min="1" max="365"></label>
-<label><input type="checkbox" id="oauto"> نفّذ تلقائيًا كل ما أفتح المتصفح</label>
-<button class="s" id="oscan">فحص (من غير مسح)</button><button id="oclean">امسح اليتيمة</button><div class="msg" id="omsg"></div><ul id="olist"></ul></section>
+<section><h2 data-i18n="secExport">تصدير كوكيز موقع (Netscape cookies.txt لبرامج التحميل)</h2>
+<p><span data-i18n="expHint">لبرنامج زي yt-dlp: </span><span dir="ltr">--cookies cookies-site.txt</span><span data-i18n="expWarn">. الملف فيه جلسات تسجيل دخولك، ما تشاركهوش مع حد.</span></p>
+<div class="row"><input type="text" id="ex-site" placeholder="instagram.com" data-i18n-tip="tipExportSite" title="الموقع اللي عايز تصدّر كوكيزه، زي example.com."><button id="ex-go" data-i18n="btnExportFile" data-i18n-tip="tipExportFile" title="بينزّل ملف cookies.txt جاهز لبرامج التحميل.">تصدير ملف</button><button class="s" id="ex-copy" data-i18n="btnCopy" data-i18n-tip="tipExportCopy" title="بيحط نفس النص في الحافظة بدل ما ينزّل ملف.">نسخ</button></div><div class="msg" id="exmsg"></div></section>
 
-<section><h2>تصدير كوكيز موقع (Netscape cookies.txt لبرامج التحميل)</h2>
-<p>لبرنامج زي yt-dlp: <span dir="ltr">--cookies cookies-site.txt</span>. الملف فيه جلسات تسجيل دخولك، ما تشاركهوش مع حد.</p>
-<div class="row"><input type="text" id="ex-site" placeholder="instagram.com"><button id="ex-go">تصدير ملف</button><button class="s" id="ex-copy">نسخ</button></div><div class="msg" id="exmsg"></div></section>
+<section><h2 data-i18n="secStats">الإحصائيات</h2>
+<div class="stats"><div class="stat"><div class="num" id="st-cleared">0</div><div class="lbl" data-i18n="statCleared">كوكي اتمسح</div></div><div class="stat"><div class="num" id="st-bytes">0</div><div class="lbl" data-i18n="statBytes">مساحة اتحررت</div></div></div>
+<p class="m" id="st-since"></p>
+<p class="m" data-i18n="statTop">أكتر 10 مواقع</p>
+<p class="hint" data-i18n="hTopList">أكتر 10 مواقع اتمسح منها كوكيز، من الأكتر للأقل.</p>
+<ol class="ledger" id="st-top"></ol>
+<p data-i18n="pStats">من أول ما بدأت الإحصائيات بتتسجل. الكوكيز اللي رجعت بالتراجع مش بتتخصم.</p>
+<button class="s" id="st-reset" data-i18n="btnStatsReset" data-i18n-tip="tipStatsReset" title="بيصفّر العدادات بس، مش بيمسح أي كوكي.">صفّر الإحصائيات</button><div class="msg" id="stmsg"></div></section>
 
-<section><h2>نسخ احتياطي للإعدادات (JSON)</h2>
-<button class="s" id="sexp">تصدير الإعدادات</button><button class="s" id="simp">استيراد إعدادات</button><input type="file" id="sfile" accept=".json" hidden><div class="msg" id="smsg"></div></section>
+<section><h2 data-i18n="secBackup">نسخ احتياطي وإعادة ضبط</h2>
+<p class="hint" data-i18n="hBackup">تصدير بيحفظ الإعدادات في ملف، واستيراد بيرجعها منه. الملف فيه الإعدادات بس، مش الكوكيز.</p>
+<button class="s" id="sexp" data-i18n="btnExportSettings" data-i18n-tip="tipExportSettings" title="بينزّل ملف فيه كل الإعدادات والقوايم.">تصدير الإعدادات</button><button class="s" id="simp" data-i18n="btnImport" data-i18n-tip="tipImportSettings" title="بيقرا ملف إعدادات ويرجّع اللي فيه.">استيراد إعدادات</button><input type="file" id="sfile" accept=".json" hidden><div class="msg" id="smsg"></div>
+<p data-i18n="pReset">بيرجّع الإعدادات بس. قوايم المواقع والكوكيز المقفولة بتفضل زي ما هي.</p>
+<button id="reset" data-i18n="btnReset" data-i18n-tip="tipReset" title="بيرجع الإعدادات الافتراضية، والقوايم بتفضل زي ما هي.">إرجاع الإعدادات الافتراضية</button><div class="msg" id="rmsg"></div></section>
 
-<section><h2>السجل (آخر 100 مسح)</h2><button class="s" id="clog">مسح السجل</button><ul id="log"></ul></section>
-<p class="m">اختصار Ctrl+Shift+X يفتح القايمة السريعة.</p></div>
-<script src="common.js"></script><script src="options.js"></script></body></html>
+<section><h2 data-i18n="secLog">السجل (آخر 100 مسح)</h2>
+<p class="hint" data-i18n="hLog">آخر 100 مسح: الوقت، الموقع، السبب، وعدد الكوكيز اللي اتمسحت.</p>
+<button class="s" id="clog" data-i18n="btnClearLog" data-i18n-tip="tipClearLog" title="بيمسح السجل بس، مش الكوكيز.">مسح السجل</button>
+<div class="row"><input type="text" id="q-log" data-i18n-ph="searchLog" placeholder="بحث في السجل" data-i18n-tip="tipSearchLog" title="بيفلتر السجل بالاسم أو السبب."></div><ul id="log"></ul></section>
+<p class="m" data-i18n="pShortcut">اختصار Ctrl+Shift+X يفتح القايمة السريعة.</p>
+<p class="m"><a href="whatsnew.html" data-i18n="whatsNewLink">الجديد في النسخة</a></p></div>
+<script src="common.js"></script><script src="i18n.js"></script><script src="options.js"></script></body></html>

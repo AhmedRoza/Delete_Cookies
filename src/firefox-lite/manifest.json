@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Delete Cookies Lite",
-  "version": "2026.1.0.0",
+  "version": "2026.1.1",
   "description": "Clears cookies and site data of the sites you list, when you leave them or close their tab.",
   "browser_specific_settings": {
     "gecko": {
@@ -39,6 +39,8 @@
     "default_title": "Delete Cookies Lite",
     "default_popup": "popup.html",
     "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
       "48": "icons/icon-48.png",
       "96": "icons/icon-96.png"
     }
@@ -48,11 +50,14 @@
       "suggested_key": {
         "default": "Ctrl+Shift+X"
       },
-      "description": "\u0627\u0645\u0633\u062d \u0627\u0644\u0645\u0648\u0642\u0639 \u0627\u0644\u062d\u0627\u0644\u064a (\u0644\u0648 \u0641\u064a \u0627\u0644\u0642\u0627\u0626\u0645\u0629)"
+      "description": "امسح الموقع الحالي (لو في القائمة)"
     }
   },
   "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
     "48": "icons/icon-48.png",
-    "96": "icons/icon-96.png"
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
   }
 }

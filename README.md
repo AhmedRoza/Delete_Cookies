@@ -16,7 +16,7 @@
 
 **Delete cookies** removes the cookies and site data of a website the moment you leave it or close its tab. You decide which sites: a list of chosen sites, or every site except the ones you protect. Everything runs locally in your browser. Nothing is sent anywhere, and nothing is collected.
 
-It ships as five open-source builds, one per browser family. The complete source of every build is in this repository, in `src/`, one folder per build. The interface is in Arabic, right to left.
+It ships as five open-source builds, one per browser family. The complete source of every build is in this repository, in `src/`, one folder per build. The interface is in Arabic, right to left. Full also has an English interface, switched from its settings.
 
 <p align="center">
   <a href="https://addons.mozilla.org/en-US/firefox/addon/delete-cookies-full/">
@@ -28,15 +28,21 @@ It ships as five open-source builds, one per browser family. The complete source
 
 | Build | For | Manifest | Minimum | Package |
 |---|---|---|---|---|
-| **Firefox Full** | Firefox, LibreWolf, Floorp, Waterfox | V2 | Firefox 140 | `delete-cookies-full-2026.1.0.0.xpi` (148 KB) |
-| **Firefox Lite** | same browsers, smaller | V2 | Firefox 140 | `delete-cookies-lite-2026.1.0.0.xpi` (142 KB) |
-| **Firefox for Android** | Firefox for Android | V2 | Firefox for Android 142 | `delete-cookies-android-2026.1.0.0.xpi` (153 KB) |
-| **Chrome Full** | Chrome, Edge, Brave, Vivaldi, Opera | V3 | Chrome 120 | `delete-cookies-chrome-full-2026.1.0.0.zip` (259 KB) |
-| **Chrome Lite** | same browsers, smaller | V3 | Chrome 120 | `delete-cookies-chrome-lite-2026.1.0.0.zip` (252 KB) |
+| **Firefox Full** | Firefox, LibreWolf, Floorp, Waterfox | V2 | Firefox 140 | [`delete-cookies-full-2026.1.1.xpi`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.1/delete-cookies-full-2026.1.1.xpi) (297 KB) |
+| **Firefox Lite** | same browsers, smaller | V2 | Firefox 140 | [`delete-cookies-lite-2026.1.1.xpi`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.1/delete-cookies-lite-2026.1.1.xpi) (265 KB) |
+| **Firefox for Android** | Firefox for Android | V2 | Firefox for Android 142 | [`delete-cookies-android-2026.1.0.0.xpi`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.0.0/delete-cookies-android-2026.1.0.0.xpi) (153 KB) |
+| **Chrome Full** | Chrome, Edge, Brave, Vivaldi, Opera | V3 | Chrome 120 | [`delete-cookies-chrome-full-2026.1.0.0.zip`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.0.0/delete-cookies-chrome-full-2026.1.0.0.zip) (259 KB) |
+| **Chrome Lite** | same browsers, smaller | V3 | Chrome 120 | [`delete-cookies-chrome-lite-2026.1.0.0.zip`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.0.0/delete-cookies-chrome-lite-2026.1.0.0.zip) (252 KB) |
 
-All five are attached to [Releases](../../releases/latest), with an MD5 file next to them. The Android build carries both modes in one add-on: pick Lite or Full from its settings.
+Each package is attached to the release it shipped in: the two Firefox builds in [v2026.1.1](https://github.com/AhmedRoza/Delete_Cookies/releases/tag/v2026.1.1), the Android and Chrome builds in [v2026.1.0.0](https://github.com/AhmedRoza/Delete_Cookies/releases/tag/v2026.1.0.0). Every release carries an MD5 file, and [`dist/checksums-md5.txt`](https://github.com/AhmedRoza/Delete_Cookies/blob/main/dist/checksums-md5.txt) lists the current five. The Android build carries both modes in one add-on: pick Lite or Full from its settings.
 
 The Full and Lite builds can be installed side by side. Use one of them on the same site list.
+
+## What's new in 2026.1.1
+
+Firefox Full and Firefox Lite are rebuilt in a Victorian printed style: cream paper, ink, engraved rules, brass and oxblood, on the popup and on every settings page. Full also gains a search box over its lists, one rules table, pause, presets, wildcards, statistics, idle cleanup, conflict warnings, a welcome page, a what's-new page, rules as plain text, light and dark themes, a reset that keeps your lists, an undo after a clear, and an English interface. Lite keeps its own smaller set of features. The Android and Chrome builds are unchanged at 2026.1.0.0.
+
+Full notes in [CHANGELOG.md](CHANGELOG.md) and the [2026.1.1 release](https://github.com/AhmedRoza/Delete_Cookies/releases/tag/v2026.1.1).
 
 ## What each build does
 
@@ -58,6 +64,22 @@ The Full and Lite builds can be installed side by side. Use one of them on the s
 | Log of the last 100 clears | yes | | yes | yes | |
 | Summary notification after a clear | | | yes | | |
 | One-time and skip-today lists | | | yes | | |
+| Search over the site lists and the log | yes | | | | |
+| Pause automatic clearing for an hour, until tomorrow, or until you turn it back on | yes | | | | |
+| Cookie count badge on the toolbar | yes | | | | |
+| Right-click menu: add to whitelist, clear now, lock site | yes | | | | |
+| Presets: strict, balanced, relaxed | yes | | | | |
+| Wildcards in the site field (`*.example.com`) | yes | | | | |
+| Statistics: cookies cleared, space freed, top ten sites | yes | | | | |
+| Clear when the computer is left idle | yes | | | | |
+| Warning when a site sits on two lists | yes | | | | |
+| Welcome page on first run | yes | | | | |
+| What's new page after an update | yes | | | | |
+| Rules as plain text, export and import | yes | | | | |
+| Light, dark and automatic theme | yes | | | | |
+| Reset to defaults that keeps your lists | yes | | | | |
+| Undo a clear within 30 seconds | yes | | | | |
+| English interface | yes | | | | |
 
 ## Screenshots
 
@@ -97,7 +119,7 @@ The Full and Lite builds can be installed side by side. Use one of them on the s
 
 The `.xpi` files are not signed, so release Firefox only loads them temporarily. Pick one:
 
-1. **Temporary (any Firefox-based browser).** Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick the `.xpi` from [Releases](../../releases/latest) (or `manifest.json` from `src/firefox-full` or `src/firefox-lite`). It stays until you restart the browser.
+1. **Temporary (any Firefox-based browser).** Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick the `.xpi` from [Releases](../../releases) (or `manifest.json` from `src/firefox-full` or `src/firefox-lite`). It stays until you restart the browser.
 2. **Permanent, unsigned.** In Firefox Developer Edition, Nightly, ESR, LibreWolf or Floorp open `about:config`, set `xpinstall.signatures.required` to `false`, then drag the `.xpi` into the browser window.
 3. **Permanent, signed.** Upload the `.xpi` as an unlisted add-on at [addons.mozilla.org](https://addons.mozilla.org/developers/) (free, takes minutes) and install the signed file you get back.
 
@@ -131,6 +153,8 @@ After installing, open the extension's settings (right click the toolbar icon, O
 | `clipboardWrite` | the copy buttons | all |
 | `alarms` | timers for the delay and the background sweep | Chrome Full, Android |
 | `notifications` | the wipe summary | Android |
+| `menus` | the right-click menu: add to whitelist, clear now, lock site | Full |
+| `idle` | detect that the computer is left idle, for idle cleanup | Full |
 | `<all_urls>` / host permission | work on any site you list | all |
 
 ## Limits
@@ -168,20 +192,18 @@ md5sum -c checksums-md5.txt
 
 ## Repository layout
 
-```
-assets/               banner and icon (svg, png, ico)
-dist/                 ready to install builds, current and previous
-screenshots/          screenshots used in this page
-src/firefox-full/     Delete cookies Full, Firefox
-src/firefox-lite/     Delete cookies Lite, Firefox
-src/firefox-android/  Delete cookies for Android, Lite and Full modes
-src/chrome-full/      Delete cookies Full, Chrome
-src/chrome-lite/      Delete cookies Lite, Chrome
-```
+- [`assets/`](https://github.com/AhmedRoza/Delete_Cookies/tree/main/assets) banner and icon (svg, png, ico)
+- [`dist/`](https://github.com/AhmedRoza/Delete_Cookies/tree/main/dist) ready to install builds, current and previous
+- [`screenshots/`](https://github.com/AhmedRoza/Delete_Cookies/tree/main/screenshots) screenshots used in this page
+- [`src/firefox-full/`](https://github.com/AhmedRoza/Delete_Cookies/tree/main/src/firefox-full) Delete cookies Full, Firefox
+- [`src/firefox-lite/`](https://github.com/AhmedRoza/Delete_Cookies/tree/main/src/firefox-lite) Delete cookies Lite, Firefox
+- [`src/firefox-android/`](https://github.com/AhmedRoza/Delete_Cookies/tree/main/src/firefox-android) Delete cookies for Android, Lite and Full modes
+- [`src/chrome-full/`](https://github.com/AhmedRoza/Delete_Cookies/tree/main/src/chrome-full) Delete cookies Full, Chrome
+- [`src/chrome-lite/`](https://github.com/AhmedRoza/Delete_Cookies/tree/main/src/chrome-lite) Delete cookies Lite, Chrome
 
 ## Version
 
-Current: **2026.1.0.0**. See [CHANGELOG.md](CHANGELOG.md) for what changed, and [Releases](../../releases) for the older builds, which stay available.
+Current: **2026.1.1** for Firefox Full and Firefox Lite, **2026.1.0.0** for the Android and Chrome builds. See [CHANGELOG.md](CHANGELOG.md) for what changed, and [Releases](../../releases) for the older builds, which stay available.
 
 ## License
 

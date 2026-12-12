@@ -1,5 +1,40 @@
 # Changelog
 
+## 2026.1.1 — 12 December 2026
+
+Firefox Full and Firefox Lite only. The Android and Chrome builds stay at 2026.1.0.0.
+
+### Changed
+
+- **Rebuilt in a Victorian printed style.** Cream paper, ink, engraved rules, brass and oxblood, serif display type, across the popup and every settings page.
+- **New icons.** Every shipped icon is rendered from the hand-drawn mark at 16, 32, 48, 96 and 128, and the toolbar wipe animation turns that same mark.
+- **Popup corners and size.** The popup no longer draws its own border over the panel's rounded corner, the double frame sits inside the radius, and only the cookie list scrolls, with a fade at its edge. Full measures about 440 tall with a list and about 340 empty.
+- **Lite's popup** takes Full's frame and metrics with its own three buttons.
+
+### Added, Firefox Full
+
+- Search over the site lists and the log.
+- One rules table: site, level, type, per-site delay, lock.
+- Pause automatic clearing for an hour, until tomorrow, or until you turn it back on.
+- Cookie count badge on the toolbar.
+- Right-click menu: add to whitelist, clear this site now, lock this site.
+- Presets: strict, balanced, relaxed.
+- Wildcards: `*.example.com` covers every subdomain.
+- Statistics: cookies cleared, space freed, top ten sites.
+- Clear when the computer is left idle.
+- Warning when a site sits on two lists, with a one-click resolve.
+- Welcome page on first run, and a what's-new page after an update.
+- Rules as plain text: export, edit, apply.
+- Light, dark and automatic theme.
+- Reset to defaults that keeps your site lists and locked cookies.
+- Undo a clear within 30 seconds. Cookies are restored; site storage and cache are not.
+- English interface, with the direction switching with it.
+
+### Package
+
+- `delete-cookies-full-2026.1.1.xpi`, 297 KB, md5 c3c84a0ee858e78e2974fd18837fd132
+- `delete-cookies-lite-2026.1.1.xpi`, 265 KB, md5 31b026b40efcf2d847a4e108e21ae32e
+
 ## 2026.1.0.0 — 30 November 2026
 
 Five builds, one per browser family, all at 2026.1.0.0.

@@ -1,8 +1,10 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><style>body{width:360px;padding:12px;max-height:560px;overflow:auto}#h{direction:ltr;text-align:left;font-size:17px;font-weight:600;word-break:break-all}</style></head>
-<body><div class="hd p"><span class="logo"><img src="icons/icon-48.png" alt=""></span><div id="h"></div></div><div id="st" class="m"></div>
-<button class="big" id="wipe">امسح كوكيز الموقع ده دلوقتي</button>
-<div class="row"><button class="s" id="white">ضيفه للقايمة البيضاء</button><button class="s" id="addw">للمسح التلقائي</button><button class="s" id="grey">للرمادية</button></div>
-<div class="row"><button class="s" id="exp">تصدير cookies.txt</button><button class="s" id="cp">نسخ cookies.txt</button><button class="s" id="opt">الإعدادات</button></div>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"></head>
+<body class="popup"><div class="hd p"><span class="logo"><img src="icons/icon-96.png" alt=""></span><div id="h" data-i18n-tip="tipHost" title="الموقع اللي القايمة السريعة بتشتغل عليه."></div></div><div id="st" class="m" data-i18n-tip="tipStatus" title="حالة الموقع ده: في القايمة، محمي، رمادي، أو مقفول."></div>
+<div class="chip" id="paused" hidden data-i18n-tip="tipPaused" title="المسح التلقائي واقف مؤقتًا. المسح اليدوي شغال عادي."></div>
+<button class="big" id="wipe" data-i18n="pWipeNow" data-i18n-tip="tipPWipe" title="بيمسح كوكيز الموقع اللي في العنوان دلوقتي، حتى لو مش في القايمة.">امسح كوكيز الموقع ده دلوقتي</button>
+<div class="row"><button class="s" id="white" data-i18n="pAddWhite" data-i18n-tip="tipPWhite" title="الموقع ده مش هيتلمس أبدًا، لا تلقائي ولا من القايمة.">ضيفه للقايمة البيضاء</button><button class="s" id="addw" data-i18n="pAddWipe" data-i18n-tip="tipPAddWipe" title="بيضيف الموقع لقايمة المسح: يتمسح لما تسيبه.">للمسح التلقائي</button><button class="s" id="grey" data-i18n="pAddGrey" data-i18n-tip="tipPAddGrey" title="بيفضل شغال طول الجلسة، ويتمسح لما تقفل المتصفح.">للرمادية</button><button class="s" id="lock" data-i18n="lockSite" data-i18n-tip="tipPLock" title="بيقفل الموقع كله: مفيش مسح لأي كوكي بتاعه.">اقفل الموقع كله</button></div>
+<div class="row"><button class="s" id="exp" data-i18n="pExport" data-i18n-tip="tipPExport" title="بينزّل كوكيز الموقع بصيغة cookies.txt.">تصدير cookies.txt</button><button class="s" id="cp" data-i18n="pCopy" data-i18n-tip="tipPCopy" title="بيحط كوكيز الموقع في الحافظة بصيغة cookies.txt.">نسخ cookies.txt</button><button class="s" id="opt" data-i18n="pSettings" data-i18n-tip="tipPSettings" title="بيفتح الإعدادات وجدول القواعد.">الإعدادات</button></div>
 <div class="msg" id="msg"></div>
-<h2 style="margin-top:10px">الكوكيز (<span id="cnt">0</span>)</h2><div id="list"></div>
-<script src="common.js"></script><script src="popup.js"></script></body></html>
+<div class="row" id="undorow" hidden><button class="s" id="undo" data-i18n="undoBtn" data-i18n-tip="tipPUndo" title="بيرجّع الكوكيز اللي اتمسحت في آخر مسح، لمدة 30 ثانية.">رجّع آخر مسح</button><span class="m" id="undoinfo"></span></div>
+<h2 style="margin-top:8px"><span data-i18n="pCookiesHeading">الكوكيز</span> (<span id="cnt" data-i18n-tip="tipCount" title="عدد كوكيز الموقع ده.">0</span>)</h2><div id="list"></div>
+<script src="common.js"></script><script src="i18n.js"></script><script src="popup.js"></script></body></html>

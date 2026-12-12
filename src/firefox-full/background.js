@@ -3,11 +3,59 @@ let S = { ...DEFAULTS };
 const tabHost = new Map();
 const timers = new Map();
 
-async function load() { S = { ...DEFAULTS, ...(await api.storage.local.get(null)) }; }
+async function load() {
+  S = { ...DEFAULTS, ...(await api.storage.local.get(null)) };
+  syncMenu();
+  try { api.idle.setDetectionInterval(Math.max(15, Number(S.idleSeconds) || 60)); } catch (e) {}
+  // a pause, a new whitelist entry or a locked site must show on the icon at once
+  scheduleBadge(350);
+}
 api.storage.onChanged.addListener(load);
 
+// ---- right-click entry, so a site can be handled without the popup
+const CTX = { white: "dc-white", clear: "dc-clear", lock: "dc-lock" };
+let menuLang = null;
+function syncMenu() {
+  const lang = S.lang === "en" ? "en" : "ar";
+  if (lang === menuLang) return;
+  menuLang = lang;
+  // the browser draws these three, so their titles live here
+  const t = lang === "en"
+    ? { white: "Add to whitelist", clear: "Clear this site's cookies now", lock: "Lock this site's cookies" }
+    : { white: "ضيفه للقايمة البيضاء", clear: "امسح كوكيز الموقع ده دلوقتي", lock: "اقفل كوكيز الموقع ده" };
+  try {
+    api.menus.removeAll(() => {
+      const mk = (id, title, extra) => api.menus.create(Object.assign({
+        id, title, contexts: ["page", "selection", "link", "image"],
+        documentUrlPatterns: ["http://*/*", "https://*/*"]
+      }, extra || {}), () => { void api.runtime.lastError; });
+      mk(CTX.clear, t.clear);
+      mk(CTX.white, t.white);
+      mk(CTX.lock, t.lock);
+    });
+  } catch (e) {}
+}
+api.menus.onClicked.addListener(async (info, tab) => {
+  const host = hostOf(info.pageUrl || (tab && tab.url) || "");
+  if (!host) return;
+  const site = stripHost(host);
+  if (info.menuItemId === CTX.clear) await wipeSite(site, { ar: "قائمة الزر الأيمن", en: "right-click menu", code: "menu" });
+  else if (info.menuItemId === CTX.white) {
+    const w = (S.whitelist || []).slice();
+    if (!inList(w, site)) w.push(site);
+    await api.storage.local.set({ whitelist: w });
+    scheduleBadge(200);
+  } else if (info.menuItemId === CTX.lock) {
+    const l = (S.siteLock || []).slice();
+    const i = l.findIndex(x => hostMatches(site, x) || x === site);
+    if (i >= 0) l.splice(i, 1); else l.push(site);
+    await api.storage.local.set({ siteLock: l });
+    scheduleBadge(200);
+  }
+});
+
 const inList = (list, host) => (list || []).find(s => hostMatches(host, s)) || null;
-const isWhite = h => !!inList(S.whitelist, h);
+const isWhite = h => !!inList(S.whitelist, h) || !!inList(S.siteLock, h);
 const isLocked = c => (S.locked || []).some(l => l.name === c.name && l.domain === stripHost(c.domain));
 const kindOf = host => {
   if (!host || isWhite(host)) return null;
@@ -21,6 +69,18 @@ async function log(entry) {
   const { log: l = [] } = await api.storage.local.get("log");
   l.unshift({ t: Date.now(), ...entry });
   await api.storage.local.set({ log: l.slice(0, 100) });
+}
+
+async function addStats(site, removed, bytes) {
+  if (!removed) return;
+  const st = Object.assign({ cleared: 0, bytes: 0, bySite: {}, since: 0 }, S.stats || {});
+  st.cleared += removed;
+  st.bytes += bytes || 0;
+  st.bySite[site] = (st.bySite[site] || 0) + 1;
+  if (!st.since) st.since = Date.now();
+  const pairs = Object.entries(st.bySite).sort((a, b) => b[1] - a[1]).slice(0, 60);
+  st.bySite = Object.fromEntries(pairs);
+  await api.storage.local.set({ stats: st });
 }
 
 async function allCookies(extra) {
@@ -50,15 +110,60 @@ async function removeCookie(c) {
   try { return !!(await api.cookies.remove(d)); } catch (e) { return false; }
 }
 
+// A clear can be taken back: what came out is kept for half a minute.
+const UNDO_MS = 30 * 1000;
+const SNAP_MAX = 800;
+function snapCookie(c) {
+  return {
+    name: c.name, value: c.value, domain: c.domain, path: c.path, secure: !!c.secure, httpOnly: !!c.httpOnly,
+    sameSite: c.sameSite, expirationDate: c.expirationDate || null, storeId: c.storeId || null,
+    firstPartyDomain: c.firstPartyDomain || null, partitionKey: c.partitionKey || null
+  };
+}
+async function saveSnapshot(site, r, mode, cookies, siteEn) {
+  if (!cookies.length) return;
+  const keep = []; let bytes = 0;
+  for (const c of cookies) {
+    if (keep.length >= SNAP_MAX) break;
+    const sz = (c.name || "").length + (c.value || "").length;
+    if (bytes + sz > 1500000) break;
+    bytes += sz; keep.push(c);
+  }
+  const snap = { site, siteEn: siteEn || site, t: Date.now(), mode, reason: r.ar, reasonEn: r.en, code: r.code || "", cookies: keep, partial: keep.length < cookies.length };
+  try { await api.storage.local.set({ lastWipe: snap }); } catch (e) {}
+}
+async function undoLastWipe() {
+  const { lastWipe } = await api.storage.local.get("lastWipe");
+  if (!lastWipe || !(lastWipe.cookies || []).length) return { ok: false, error: "none" };
+  if (Date.now() - lastWipe.t > UNDO_MS) { await api.storage.local.remove("lastWipe"); return { ok: false, error: "expired" }; }
+  let restored = 0, failed = 0;
+  for (const c of lastWipe.cookies) {
+    const d = { url: (c.secure ? "https://" : "http://") + c.domain.replace(/^\./, "") + c.path, name: c.name, value: c.value, path: c.path, secure: !!c.secure, httpOnly: !!c.httpOnly };
+    if (c.storeId) d.storeId = c.storeId;
+    if (c.expirationDate) d.expirationDate = c.expirationDate;
+    if (c.sameSite && c.sameSite !== "unspecified") d.sameSite = c.sameSite;
+    if (c.firstPartyDomain) d.firstPartyDomain = c.firstPartyDomain;
+    if (c.partitionKey) d.partitionKey = c.partitionKey;
+    try { await api.cookies.set(d); restored++; } catch (e) { failed++; }
+  }
+  await api.storage.local.remove("lastWipe");
+  await log({ site: lastWipe.site, siteEn: lastWipe.siteEn, reason: "تراجع", reasonEn: "undo", code: "undo", removed: 0, kept: 0, mode: lastWipe.mode, restored });
+  scheduleBadge(200);
+  return { ok: true, restored, failed, site: lastWipe.site, partial: !!lastWipe.partial };
+}
+
 // mode: cookies | storage | all
-async function wipeSite(site, reason, mode) {
-  mode = mode || S.modes[site] || "all";
+async function wipeSite(site, r, mode) {
+  mode = mode || S.modes[site] || S.defaultMode || "all";
+  const R = typeof r === "string" ? { ar: r, en: r, code: "" } : (r || {});
   const all = (await allCookies()).filter(c => belongsTo(c, site));
-  let removed = 0, kept = 0, hasProtected = false;
-  const hosts = new Set([site, "www." + site]);
+  let removed = 0, kept = 0, hasProtected = false, bytes = 0;
+  const hosts = new Set(isWild(site) ? [] : [site, "www." + site]);
+  const snap = [];
   for (const c of all) {
     if (isLocked(c) || isWhite(c.domain)) { kept++; hasProtected = true; continue; }
-    if (await removeCookie(c)) removed++;
+    snap.push(snapCookie(c));
+    if (await removeCookie(c)) { removed++; bytes += sizeOf(c); }
     hosts.add(stripHost(c.domain));
   }
   for (const h of tabHost.values()) if (h && hostMatches(h, site)) hosts.add(h);
@@ -71,22 +176,25 @@ async function wipeSite(site, reason, mode) {
     try { await api.browsingData.remove({ hostnames: [...hosts] }, dt); } catch (e) {}
   }
   if (removed) flashIcon();
-  await log({ site, reason, removed, kept, mode });
+  if (removed) await saveSnapshot(site, R, mode, snap);
+  await addStats(site, removed, bytes);
+  await log({ site, reason: R.ar, reasonEn: R.en, code: R.code || "", removed, kept, mode });
+  if (removed) scheduleBadge(300);
   return { removed, kept };
 }
 
 const siteOpen = async (site, except) => (await api.tabs.query({})).some(t => t.id !== except && hostMatches(hostOf(t.url) || "", site));
 
 async function scheduleLeave(site, except) {
-  if (!S.enabled) return;
+  if (!S.enabled || isPaused(S)) return;
   if (await siteOpen(site, except)) return;
-  if (!S.delay) return wipeSite(site, "خروج");
-  const ms = S.delay * (S.delayUnit === "s" ? 1000 : 60000);
+  const ms = delayMsOf(S, site);
+  if (!ms) return wipeSite(site, { ar: "خروج", en: "left site", code: "leave" });
   clearTimeout(timers.get(site));
   timers.set(site, setTimeout(async () => {
     timers.delete(site);
     await unpend(site);
-    if (!(await siteOpen(site))) await wipeSite(site, "مؤقت " + S.delay + (S.delayUnit === "s" ? " ث" : " د"));
+    if (!(await siteOpen(site))) await wipeSite(site, { ar: "مؤقت " + Math.round(ms / 60000) + " د", en: "timer " + Math.round(ms / 60000) + " min", code: "timer" });
   }, ms));
   const p = new Set(S.pending || []); p.add(site); await api.storage.local.set({ pending: [...p] });
 }
@@ -104,22 +212,56 @@ api.tabs.onUpdated.addListener(async (id, info) => {
   tabHost.set(id, newHost);
   if (newK) { cancelTimer(newK.site); if (newK.kind === "grey" && !S.greyDirty) api.storage.local.set({ greyDirty: true }); }
   if (oldK && oldK.kind === "wipe" && (!newK || newK.site !== oldK.site)) await scheduleLeave(oldK.site, id);
+  scheduleBadge(400);
 });
 api.tabs.onRemoved.addListener(async (id) => {
   const k = kindOf(tabHost.get(id));
   tabHost.delete(id);
   if (k && k.kind === "wipe") await scheduleLeave(k.site, id);
+  scheduleBadge(400);
 });
+api.tabs.onActivated.addListener(() => scheduleBadge(200));
 
 async function wipeGrey(reason) {
-  if (!S.enabled) return;
-  for (const s of S.greylist || []) if (!isWhite(s)) await wipeSite(s, reason);
+  if (!S.enabled || isPaused(S)) return;
+  const r = reason || { ar: "قفل المتصفح", en: "browser closed", code: "close" };
+  for (const s of S.greylist || []) if (!isWhite(s)) await wipeSite(s, r);
   await api.storage.local.set({ greyDirty: false });
 }
 api.windows.onRemoved.addListener(async () => {
   const w = await api.windows.getAll();
-  if (w.length === 0) await wipeGrey("قفل المتصفح");
+  if (w.length === 0) await wipeGrey({ ar: "قفل المتصفح", en: "browser closed", code: "close" });
 });
+
+// ---- idle cleanup: the machine has been left alone
+api.idle.onStateChanged.addListener(async (state) => {
+  if (state !== "idle" || !S.idleClean || !S.enabled || isPaused(S)) return;
+  const open = (await api.tabs.query({})).map(t => hostOf(t.url)).filter(Boolean);
+  const isOpen = s => open.some(h => hostMatches(h, s));
+  const R = { ar: "الجهاز ساكت", en: "machine idle", code: "idle" };
+  for (const s of [...S.sites, ...S.greylist]) if (!isWhite(s) && !isOpen(s)) await wipeSite(s, R);
+  if (S.greyDirty) await wipeGrey(R);
+});
+
+// ---- the number on the toolbar icon
+let badgeT = null;
+function scheduleBadge(ms) { clearTimeout(badgeT); badgeT = setTimeout(updateBadge, ms || 500); }
+async function updateBadge() {
+  try {
+    const act = api.action || api.browserAction;
+    if (!act || !act.setBadgeText) return;
+    const [t] = await api.tabs.query({ active: true, currentWindow: true });
+    const host = t ? hostOf(t.url) : null;
+    if (!host) { act.setBadgeText({ text: "" }); return; }
+    const site = stripHost(host);
+    const n = (await allCookies()).filter(c => belongsTo(c, site)).length;
+    const paused = isPaused(S);
+    act.setBadgeText({ text: paused ? "||" : String(n) });
+    act.setBadgeBackgroundColor({ color: paused ? "#8a7350" : isWhite(site) ? "#4c6b2f" : "#6b1d1a" });
+    try { act.setBadgeTextColor({ color: "#fbf3e2" }); } catch (e) {}
+  } catch (e) {}
+}
+try { api.cookies.onChanged.addListener(() => scheduleBadge(900)); } catch (e) {}
 
 // ---- كوكيز الجهات اللي مزرتهاش (يتيمة)
 async function visitedBases() {
@@ -142,9 +284,13 @@ async function orphanScan() {
 async function orphanClean() {
   const r = await orphanScan();
   if (r.error) return r;
-  let n = 0;
-  for (const c of r.list) if (await removeCookie(c)) n++;
-  await log({ site: "(كوكيز الجهات اللي مزرتهاش)", reason: "يتيمة", removed: n, kept: 0, mode: "cookies" });
+  let n = 0, bytes = 0; const snap = [];
+  for (const c of r.list) { snap.push(snapCookie(c)); if (await removeCookie(c)) { n++; bytes += sizeOf(c); } }
+  const R = { ar: "يتيمة", en: "orphaned", code: "orphan" };
+  if (n) await saveSnapshot("(كوكيز الجهات اللي مزرتهاش)", R, "cookies", snap, "orphaned cookies");
+  await addStats("(orphaned)", n, bytes);
+  await log({ site: "(كوكيز الجهات اللي مزرتهاش)", siteEn: "orphaned cookies", reason: R.ar, reasonEn: R.en, code: R.code, removed: n, kept: 0, mode: "cookies" });
+  if (n) scheduleBadge(300);
   return { removed: n };
 }
 
@@ -192,15 +338,15 @@ async function exportCookies(site) {
   return { ok: true, count: uniq.length };
 }
 async function exportSettings() {
-  const o = {}; for (const k of Object.keys(DEFAULTS)) if (!["greyDirty", "pending"].includes(k)) o[k] = S[k];
-  await saveText(JSON.stringify({ app: "cookie-sweeper", version: 1, settings: o }, null, 2), "cookie-sweeper-settings.json", "application/json");
+  const o = {}; for (const k of Object.keys(DEFAULTS)) if (!["greyDirty", "pending", "stats"].includes(k)) o[k] = S[k];
+  await saveText(JSON.stringify({ app: "cookie-sweeper", version: 2, settings: o }, null, 2), "cookie-sweeper-settings.json", "application/json");
   return { ok: true };
 }
 
 api.runtime.onMessage.addListener((m) => {
   switch (m && m.type) {
-    case "wipe": { const s = normalize(m.site); return s ? wipeSite(s, "يدوي", m.mode || "all") : Promise.resolve({ removed: 0 }); }
-    case "wipeAllListed": return (async () => { let n = 0; for (const s of [...S.sites, ...S.greylist]) if (!isWhite(s)) n += (await wipeSite(s, "يدوي (الكل)")).removed; return { removed: n }; })();
+    case "wipe": { const s = normalize(m.site); return s ? wipeSite(s, { ar: "يدوي", en: "manual", code: "manual" }, m.mode || "all") : Promise.resolve({ removed: 0 }); }
+    case "wipeAllListed": return (async () => { let n = 0; for (const s of [...S.sites, ...S.greylist]) if (!isWhite(s)) n += (await wipeSite(s, { ar: "يدوي (الكل)", en: "manual (all)", code: "manualAll" })).removed; return { removed: n }; })();
     case "inspect": return inspect(m.host);
     case "removeCookie": return removeCookie(m.cookie).then(ok => ({ ok }));
     case "lock": return (async () => {
@@ -213,6 +359,21 @@ api.runtime.onMessage.addListener((m) => {
     case "exportSettings": return exportSettings();
     case "orphanScan": return orphanScan().then(r => r.error ? r : { count: r.count, domains: r.domains.slice(0, 40) });
     case "orphanClean": return orphanClean();
+    case "undo": return undoLastWipe();
+    case "lastWipe": return api.storage.local.get("lastWipe").then(o => o.lastWipe || null);
+    case "badge": return updateBadge().then(() => ({ ok: true }));
+  }
+});
+
+api.runtime.onInstalled.addListener(async (info) => {
+  await load();
+  const ver = api.runtime.getManifest().version;
+  if (info.reason === "install") {
+    await api.storage.local.set({ firstRunDone: true, seenVersion: ver });
+    try { api.tabs.create({ url: api.runtime.getURL("welcome.html") }); } catch (e) {}
+  } else if (info.reason === "update") {
+    const { seenVersion = "" } = await api.storage.local.get("seenVersion");
+    if (seenVersion !== ver) { try { api.tabs.create({ url: api.runtime.getURL("whatsnew.html") }); } catch (e) {} }
   }
 });
 
@@ -220,10 +381,11 @@ api.runtime.onMessage.addListener((m) => {
   await load();
   for (const t of await api.tabs.query({})) tabHost.set(t.id, hostOf(t.url));
   // أول تشغيل بعد فتح المتصفح: نفّذ اللي كان معلّق
-  for (const s of S.pending || []) if (!(await siteOpen(s))) await wipeSite(s, "معلّق من قبل القفل");
+  if (!isPaused(S)) for (const s of S.pending || []) if (!(await siteOpen(s))) await wipeSite(s, { ar: "معلّق من قبل القفل", en: "pending from before close", code: "pending" });
   await api.storage.local.set({ pending: [] });
-  if (S.greyDirty && !(await api.tabs.query({})).some(t => kindOf(hostOf(t.url)) && kindOf(hostOf(t.url)).kind === "grey")) await wipeGrey("بدء المتصفح");
-  if (S.orphanAuto) await orphanClean();
+  if (S.greyDirty && !isPaused(S) && !(await api.tabs.query({})).some(t => kindOf(hostOf(t.url)) && kindOf(hostOf(t.url)).kind === "grey")) await wipeGrey({ ar: "بدء المتصفح", en: "browser start", code: "start" });
+  if (S.orphanAuto && !isPaused(S)) await orphanClean();
+  scheduleBadge(600);
 })();
 
 

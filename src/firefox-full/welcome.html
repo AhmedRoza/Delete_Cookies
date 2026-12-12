@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Delete Cookies</title><link rel="stylesheet" href="style.css"></head>
+<body class="welcome"><div class="box">
+<h1 class="hd"><span class="logo"><img src="icons/icon-96.png" alt=""></span><span data-i18n="wWelcome">أهلاً بيك في Delete Cookies</span></h1>
+<p data-i18n="wIntro">بيمسح كوكيز المواقع اللي تختارها لما تسيبها. كل حاجة على جهازك، مفيش حاجة بتتبعت لأي حتة.</p>
+
+<section><h2 data-i18n="wPieces">إيه اللي بيعمل إيه</h2>
+<ul class="plain">
+<li data-i18n="wPiece1">القايمة السريعة من أيقونة الشريط: تمسح الموقع الحالي، تضيفه لقايمة، أو تقفله.</li>
+<li data-i18n="wPiece2">الأيقونة نفسها بتشيل عدد كوكيز الموقع، ولونها بيتغير لما الموقع محمي.</li>
+<li data-i18n="wPiece3">قائمة الزر الأيمن على الصفحة: ضيفه للبيضاء، امسحه دلوقتي، أو اقفل الموقع.</li>
+<li data-i18n="wPiece4">صفحة الإعدادات فيها جدول واحد لكل المواقع: المستوى والتأخير والقفل.</li>
+<li data-i18n="wPiece5">الإحصائيات والسجل بيقولوا اتمسح إيه، وإمتى، وسبب إيه.</li>
+<li data-i18n="wPiece6">التراجع بيرجّع آخر مسح في 30 ثانية.</li>
+<li data-i18n="wPiece7">الإيقاف المؤقت بيوقف المسح التلقائي من غير ما تقفل البرنامج.</li>
+</ul></section>
+
+<section><h2 data-i18n="wPickPreset">اختار مستوى تبدأ بيه</h2>
+<div class="cards">
+<label class="card"><input type="radio" name="preset" value="strict"><span class="ct" data-i18n="presetStrict">صارم</span><span class="m" data-i18n="presetStrictDesc">بيمسح كل موقع تسيبه، وينضّف اليتيمة كل ما تفتح المتصفح، وبيشتغل لما تسيب الجهاز.</span></label>
+<label class="card"><input type="radio" name="preset" value="balanced" checked><span class="ct" data-i18n="presetBalanced">متوازن</span><span class="m" data-i18n="presetBalancedDesc">بيمسح المواقع اللي في القايمة بس، ويشيل الكوكيز وتخزين الموقع.</span></label>
+<label class="card"><input type="radio" name="preset" value="relaxed"><span class="ct" data-i18n="presetRelaxed">مرتاح</span><span class="m" data-i18n="presetRelaxedDesc">بيمسح الكوكيز بس للمواقع اللي في القايمة، وبيسيب اليتيمة 30 يوم.</span></label>
+</div>
+<p class="hint" data-i18n="hWPreset">المستوى بيظبط كام إعداد مرة واحدة. تقدر تغيّر أي حاجة بعده من الإعدادات.</p></section>
+
+<section><h2 data-i18n="wAddSites">ضيف مواقع تمسح نفسها لما تسيبها</h2>
+<p data-i18n="wAddHint">سطر لكل موقع. تقدر تكتب *.example.com عشان تغطي كل الدومينات الفرعية.</p>
+<textarea id="sites" rows="7" spellcheck="false" placeholder="example.com&#10;*.example.com&#10;mail.google.com  white" data-i18n-tip="tipWSites" title="سطر لكل موقع. كلمة white بعده بتخليه محمي، و grey بتخليه للجلسة بس."></textarea>
+<p class="hint" data-i18n="hWSites">سطر لكل موقع. كلمة white بعد الموقع بتخليه محمي، و grey بتسيبه للجلسة بس، ومن غير كلمة بيتمسح لما تسيبه.</p></section>
+
+<section><h2 data-i18n="secGeneral">الإعدادات العامة</h2>
+<div class="row">
+<label><span data-i18n="langLabel">اللغة</span> <select id="lang" data-i18n-tip="tipLang" title="اللغة بتغيّر كل الكلام في البرنامج، والاتجاه بيتقلب معاها."><option value="ar">العربية</option><option value="en">English</option></select></label>
+<label><span data-i18n="themeLabel">الشكل</span> <select id="theme" data-i18n-tip="tipTheme" title="الشكل بيغيّر الورق بس، مش أي إعداد."><option value="auto" data-i18n="themeAuto">تلقائي</option><option value="light" data-i18n="themeLight">نهاري</option><option value="dark" data-i18n="themeDark">ليلي</option></select></label>
+</div>
+<p class="hint" data-i18n="hLangTheme">اللغة بتغيّر كل الكلام في البرنامج، والاتجاه بيتقلب معاها. الشكل بيغيّر الورق بس، مش أي إعداد.</p>
+<div class="row"><button id="done" data-i18n="wDone" data-i18n-tip="tipWDone" title="بيحفظ اللي اخترته ويفتح الإعدادات.">تمام، افتح الإعدادات</button><button class="s" id="skip" data-i18n="wSkip" data-i18n-tip="tipWSkip" title="بيسيب الإعدادات زي ما هي ويفتح الإعدادات برضه.">سيبني أضبط بنفسي</button></div>
+<p class="hint" data-i18n="hWButtons">الزرار الأول بيحفظ اختياراتك، والتاني بيسيب كل حاجة زي ما هي. الاتنين بيفتحوا الإعدادات بعدها.</p>
+<div class="msg" id="msg"></div></section>
+</div>
+<script src="common.js"></script><script src="i18n.js"></script><script src="welcome.js"></script></body></html>

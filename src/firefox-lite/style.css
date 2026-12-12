@@ -1,21 +1,243 @@
-body{font-family:Segoe UI,Tahoma,sans-serif;background:#14161a;color:#eee;margin:0;padding:16px;direction:rtl}
-.box{max-width:520px;margin:auto}
-h1{font-size:20px;margin:0 0 12px}
-input[type=text]{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #444;background:#1f2228;color:#fff;font-size:15px;direction:ltr;text-align:left}
-button{padding:9px 14px;border:0;border-radius:8px;background:#d33;color:#fff;font-size:14px;cursor:pointer;margin-top:8px}
-button.s{background:#333}
-ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;align-items:center;background:#1f2228;margin:6px 0;padding:8px 12px;border-radius:8px}
-li span{direction:ltr}.m{color:#9a9;font-size:13px;min-height:18px}label{display:block;margin:10px 0}
+/* Delete Cookies Lite - Victorian plate design.
+   Cream paper, ink rules, brass and oxblood, the same press as Delete Cookies
+   Full. Everything is drawn by the browser: no fonts, images or anything else
+   is fetched, so the add-on stays as light and as offline as it was. */
 
-/* animated logo (CSS only, transform/opacity so it stays cheap) */
-.hd{display:flex;align-items:center;gap:14px;margin:10px 20px 12px}
-.hd.p{direction:ltr}
-.logo{position:relative;display:inline-block;width:34px;height:34px;flex:none}
-.logo img{width:100%;height:100%;display:block;border-radius:50%;filter:drop-shadow(0 0 5px rgba(5,217,232,.8));animation:dc-float 3s ease-in-out infinite}
-.logo::before,.logo::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #05d9e8;opacity:0;pointer-events:none;animation:dc-ring 2.4s ease-out infinite}
-.logo::after{border-color:#ff2a6d;animation-delay:1.2s}
+:root{
+  --paper:#efe4cb;        /* the page itself */
+  --plate:#fcf7ea;        /* a printed panel */
+  --plate-2:#f6edda;
+  --well:#fffdf6;         /* recessed fields */
+  --ink:#2b2218;
+  --ink-soft:#5d4d38;
+  --oxblood:#6b1d1a;
+  --oxblood-2:#8b2b25;
+  --brass:#a98a4b;
+  --rule:#c0ab86;
+  --rule-strong:#8a7350;
+}
+
+*{box-sizing:border-box}
+
+html{background:#e7dabd}
+
+body{
+  margin:0;padding:16px;
+  direction:rtl;
+  font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Traditional Arabic",Georgia,"Palatino Linotype","Book Antiqua","Times New Roman",serif;
+  font-size:14px;line-height:1.6;
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(130% 70% at 50% -8%, rgba(255,253,246,.85), rgba(255,253,246,0) 62%),
+    repeating-linear-gradient(0deg, rgba(122,98,60,.05) 0 1px, rgba(122,98,60,0) 1px 3px),
+    repeating-linear-gradient(90deg, rgba(122,98,60,.035) 0 1px, rgba(122,98,60,0) 1px 3px);
+  scrollbar-color:var(--rule-strong) transparent;
+}
+
+::selection{background:rgba(107,29,26,.16)}
+
+/* ---- the page: a plate inside a double rule ---- */
+.box{
+  position:relative;
+  max-width:640px;margin:22px auto;
+  padding:26px 30px 30px;
+  background:linear-gradient(180deg,#fdf9ee,#f9f1de 55%,#f5ecd7);
+  border:1px solid var(--ink);
+  outline:1px solid var(--brass);
+  outline-offset:4px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 16px 36px rgba(72,52,26,.16);
+  counter-reset:plate;
+}
+.box::before{content:"";position:absolute;inset:5px;border:1px solid var(--rule);pointer-events:none}
+
+/* ---- masthead ---- */
+.hd{
+  display:flex;align-items:center;justify-content:center;gap:13px;
+  margin:2px 0 8px;padding:0 0 15px;position:relative;
+  border-bottom:1px solid var(--rule-strong);
+}
+.hd::after{
+  content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;
+  background:var(--brass);border:1px solid var(--ink);
+  transform:translateX(-50%) rotate(45deg);
+}
+h1{
+  margin:0;font-size:26px;font-weight:700;letter-spacing:.07em;
+  font-variant:small-caps;color:var(--ink);
+  text-shadow:0 1px 0 rgba(255,255,255,.75);
+}
+
+/* the note under the masthead, and the imprint at the foot */
+.box>p{margin:14px 0 2px;text-align:center;color:var(--ink-soft);font-size:13px}
+.imprint{
+  margin:18px 0 0;padding:10px 0 0;text-align:center;
+  border-top:1px solid var(--rule);
+  color:var(--ink-soft);font-size:12px;letter-spacing:.04em;
+}
+.imprint .set{font-variant:small-caps;letter-spacing:.12em;color:var(--oxblood)}
+
+/* ---- plates ---- */
+section{
+  position:relative;
+  margin:18px 0;padding:15px 18px 18px;
+  background:linear-gradient(180deg,#fdf8ec,#f9f1df);
+  border:1px solid var(--rule-strong);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(80,60,30,.07);
+  counter-increment:plate;
+}
+section::before{content:"";position:absolute;inset:4px;border:1px solid rgba(169,138,75,.4);pointer-events:none}
+
+h2{
+  display:flex;align-items:center;gap:9px;
+  margin:0 0 10px;padding:0 0 8px;
+  font-size:15px;font-weight:700;color:var(--oxblood);
+  border-bottom:1px solid var(--rule);
+}
+.box h2::before{
+  content:counter(plate,upper-roman);
+  flex:none;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:10.5px;line-height:1.5;letter-spacing:.06em;
+  color:#7a6122;
+  background:rgba(169,138,75,.14);
+  border:1px solid var(--brass);
+  padding:0 5px;
+}
+
+p,.m{color:var(--ink-soft);font-size:13px;margin:5px 0}
+
+/* ---- fields ---- */
+label{display:flex;gap:8px;align-items:center;margin:9px 0;font-size:13.5px}
+input[type=checkbox]{width:15px;height:15px;accent-color:var(--oxblood);flex:none;margin:0}
+
+input[type=text],input[type=number],select{
+  font-family:inherit;font-size:14px;color:var(--ink);
+  padding:7px 10px;border-radius:2px;
+  border:1px solid var(--rule-strong);
+  background:var(--well);
+  box-shadow:inset 0 1px 2px rgba(90,70,40,.14);
+}
+input[type=text]{width:100%;direction:ltr;text-align:left}
+input[type=number]{width:80px}
+select{cursor:pointer}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--oxblood);
+  box-shadow:inset 0 1px 2px rgba(90,70,40,.14),0 0 0 2px rgba(107,29,26,.16);
+}
+
+textarea{
+  width:100%;font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+  font-size:13px;direction:ltr;text-align:left;line-height:1.5;
+  margin:8px 0 0;
+  padding:9px 10px;border:1px solid var(--rule-strong);border-radius:2px;
+  background:var(--well);color:var(--ink);
+  box-shadow:inset 0 1px 2px rgba(90,70,40,.14);resize:vertical;
+}
+
+/* ---- buttons: oxblood plates and cream plates ---- */
+button{
+  font-family:inherit;font-size:13.5px;line-height:1.25;letter-spacing:.01em;
+  padding:8px 14px;border-radius:2px;cursor:pointer;
+  color:#fbf3e2;
+  background:linear-gradient(180deg,#7e2621,#5d1916);
+  border:1px solid #47120f;
+  box-shadow:inset 0 0 0 1px rgba(201,171,107,.4),0 1px 1px rgba(60,35,15,.3);
+  margin:6px 0 0 6px;
+  transition:background .12s linear,box-shadow .12s linear,color .12s linear;
+}
+button:hover{background:linear-gradient(180deg,#8f2c26,#6a1d19)}
+button:active{box-shadow:inset 0 2px 5px rgba(0,0,0,.35)}
+button:disabled{opacity:.5;cursor:default;box-shadow:none}
+button:focus-visible{outline:2px solid rgba(107,29,26,.35);outline-offset:2px}
+
+button.s{
+  color:var(--ink);
+  background:linear-gradient(180deg,#fdf9ee,#efe4ca);
+  border:1px solid var(--rule-strong);
+  box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(90,70,40,.16);
+}
+button.s:hover{background:linear-gradient(180deg,#fffdf5,#f4ead4)}
+
+button.big{width:100%;padding:13px 14px;font-size:15.5px;margin:10px 0 0}
+
+/* ---- lists: ruled like a ledger, not cards ---- */
+ul{list-style:none;padding:0;margin:10px 0 0}
+li{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:7px 3px;margin:0;
+  border-bottom:1px dotted var(--rule);
+}
+li:last-child{border-bottom:0}
+li:hover{background:rgba(169,138,75,.08)}
+
+/* the domain, set the way a printed list sets a word in another alphabet */
+#ls li>span{
+  direction:ltr;word-break:break-all;
+  font-family:Georgia,"Palatino Linotype","Times New Roman",serif;
+  font-size:13.5px;color:var(--ink);
+}
+#ls li>div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#ls li>div button{margin:0}
+
+/* the list has not been written on yet */
+#ls:empty::after{
+  content:"ما فيش مواقع في القايمة لسه.";
+  display:block;padding:12px 3px;
+  color:var(--ink-soft);font-size:12.5px;font-style:italic;
+  border-bottom:1px dotted var(--rule);
+}
+
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.row>input[type=text]{flex:1 1 160px;width:auto;min-width:0}
+.row>button{margin:6px 0 0}
+
+.msg{color:var(--oxblood);font-size:13px;min-height:16px;margin-top:6px}
+
+/* ---- the hand-drawn mark, floating, with no ring of its own ---- */
+.logo{position:relative;display:inline-block;width:38px;height:38px;flex:none}
+.logo img{
+  width:100%;height:100%;display:block;
+  filter:drop-shadow(0 1px 1px rgba(70,48,20,.5));
+  animation:dc-float 3s ease-in-out infinite;
+}
 .logo.burst img{animation:dc-spin .8s cubic-bezier(.2,.8,.2,1) 1}
-@keyframes dc-ring{0%{transform:scale(.9);opacity:.95}100%{transform:scale(1.9);opacity:0}}
 @keyframes dc-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-8deg) scale(1.07)}}
 @keyframes dc-spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.4)}100%{transform:rotate(360deg) scale(1)}}
-@media (prefers-reduced-motion:reduce){.logo img,.logo::before,.logo::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.logo img{animation:none}}
+
+/* ---- the quick panel ---- */
+body.popup{
+  width:340px;padding:12px 12px 18px;
+  background:linear-gradient(180deg,#fdf9ee,#f8efdb);
+  border:0;
+  box-shadow:inset 0 0 0 7px #fbf5e6,inset 0 0 0 8px var(--brass);
+}
+body.popup button{padding:6px 8px;font-size:12.5px}
+body.popup button.big{padding:10px 12px;font-size:14.5px;margin:6px 0 0}
+body.popup .hd{
+  margin:2px 0 6px;padding:0 0 6px;
+  gap:10px;justify-content:flex-start;align-items:center;
+}
+body.popup .logo{flex:0 0 38px}
+body.popup #t{
+  flex:1 1 auto;min-width:0;
+  direction:ltr;text-align:left;
+  font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.35;
+  color:var(--oxblood);word-break:normal;overflow-wrap:anywhere;
+}
+body.popup .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:stretch}
+body.popup .row>button{margin:0;width:100%}
+body.popup .msg{margin:8px 0 0;text-align:center}
+body.popup .msg:empty{display:none}
+body.popup .imprint{margin:12px 0 0;padding:9px 0 0;font-size:11px}
+
+/* narrower windows: keep the plates inside the page */
+@media (max-width:640px){
+  .box{padding:18px 14px 22px}
+  section{padding:13px 13px 15px}
+  h1{font-size:22px}
+  h2{font-size:14px}
+}
+
+[hidden]{display:none !important}
