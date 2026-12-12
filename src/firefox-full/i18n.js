@@ -4,6 +4,13 @@
 // original nodes, so the Arabic interface is byte for byte what it was.
 let LANG = "ar";
 
+// The build version, taken from the manifest so a heading can never drift from it.
+function verText(s) {
+  let v = "";
+  try { v = api.runtime.getManifest().version; } catch (e) { v = ""; }
+  return v ? String(s).replace(/\{v\}/g, v) : s;
+}
+
 const I18N = {
   ar: {
     intro: "بيمسح المواقع اللي في قايمة المسح لما تسيبها أو تقفل تبويبها. باقي المواقع ما بتتلمسش، إلا لو شغّلت خيار \"كل المواقع\".",
@@ -182,7 +189,7 @@ const I18N = {
     wDone: "تمام، افتح الإعدادات",
     wSkip: "سيبني أضبط بنفسي",
     // what's new
-    nTitle: "الجديد في النسخة 2026.1.1",
+    nTitle: "الجديد في النسخة {v}",
     nIntro: "الواجهة بقت على شكل مطبوع في العصر الفيكتوري: ورق كريمي وحبر ونحاس، بدل الداكن النيون.",
     nClose: "تمام",
     n1: "جدول واحد لكل المواقع: المستوى والتأخير والقفل في مكان واحد.",
@@ -464,7 +471,7 @@ const I18N = {
     wAddHint: "One site per line. You can write *.example.com to cover every subdomain.",
     wDone: "Done, open the settings",
     wSkip: "Let me set it up myself",
-    nTitle: "What is new in 2026.1.1",
+    nTitle: "What is new in {v}",
     nIntro: "The interface is now printed in the Victorian manner: cream paper, ink and brass, instead of dark neon.",
     nClose: "Done",
     n1: "One table for every site: level, delay and lock in one place.",
@@ -610,8 +617,8 @@ function applyLang(lang) {
     const o = _snap(el);
     if (LANG === "en") {
       const v = I18N.en[el.dataset.i18n];
-      if (v != null) el.textContent = v;
-    } else el.textContent = o.text;
+      if (v != null) el.textContent = verText(v);
+    } else el.textContent = verText(o.text);
   }
   for (const el of document.querySelectorAll("[data-i18n-ph]")) {
     const o = _snap(el);

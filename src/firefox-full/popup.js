@@ -71,14 +71,14 @@ const UNDO_MS = 30 * 1000;
   async function load() {
     const list = await send({ type: "inspect", host: site }); $("cnt").textContent = list.length; const box = $("list"); box.textContent = "";
     for (const c of list) {
-      const li = document.createElement("li"); li.className = "ck"; const left = document.createElement("div"); left.style.flex = "1";
-      const n = document.createElement("div"); n.textContent = c.name; n.style.direction = "ltr"; n.style.textAlign = "left"; n.style.fontWeight = "600";
+      const li = document.createElement("li"); li.className = "ck"; const left = document.createElement("div"); left.style.flex = "1"; left.style.minWidth = "0";
+      const n = document.createElement("div"); n.textContent = c.name; n.style.direction = "ltr"; n.style.textAlign = "left"; n.style.fontWeight = "600"; n.className = "nm";
       const d = document.createElement("div"); d.className = "d";
       const exp = c.session ? T("pSession") : c.expires ? new Date(c.expires * 1000).toLocaleDateString(LANG === "en" ? "en-GB" : "ar-EG") : "-";
       d.textContent = c.domain + c.path + " | " + c.size + "B | " + T("pExpires") + exp;
       const tg = document.createElement("div");
       for (const [on, txt] of [[c.httpOnly, "HttpOnly"], [c.secure, "Secure"], [c.thirdParty, T("pThirdParty")], [c.sameSite && c.sameSite !== "unspecified" && c.sameSite !== "no_restriction", "SameSite " + c.sameSite]]) if (on) { const s = document.createElement("span"); s.className = "tag"; s.textContent = txt; tg.append(s); }
-      const v = document.createElement("div"); v.className = "d"; v.textContent = c.value.length > 60 ? c.value.slice(0, 60) + "…" : c.value;
+      const v = document.createElement("div"); v.className = "d v"; v.textContent = c.value.length > 60 ? c.value.slice(0, 60) + "…" : c.value;
       left.append(n, d, tg, v);
       const lk = document.createElement("button"); lk.className = c.locked ? "" : "s"; lk.textContent = c.locked ? T("pLocked") : T("pLock"); lk.title = T("tipCookieLock");
       lk.onclick = async () => { await send({ type: "lock", domain: c.domain, name: c.name, on: !c.locked }); load(); };

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.1.2 — 12 December 2026
+
+Firefox Full only. Firefox Lite stays at 2026.1.1, the Android and Chrome builds at 2026.1.0.0.
+
+### Fixed
+
+- **The popup with long cookie names and values.** A name or a value wider than its column ends in an ellipsis instead of running past the frame.
+- **The what's-new page heading** reads its version from the manifest, so it can no longer show an older version than the build it is in.
+
+### Package
+
+- `delete-cookies-full-2026.1.2.xpi`, 298 KB, md5 8677f297d3deeec02fc34d6ee5f69524
+
 ## 2026.1.1 — 12 December 2026
 
 Firefox Full and Firefox Lite only. The Android and Chrome builds stay at 2026.1.0.0.

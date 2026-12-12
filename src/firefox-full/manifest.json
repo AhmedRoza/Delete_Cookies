@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Delete Cookies Full",
-  "version": "2026.1.1",
+  "version": "2026.1.2",
   "description": "Clears cookies and site data when you leave a site or close its tab. Per-site or all-sites mode, whitelist, greylist, cookie inspector and cookies.txt export.",
   "browser_specific_settings": {
     "gecko": {

@@ -215,6 +215,7 @@ body.popup #list{
 body.popup #msg:empty{display:none}
 body.popup #opt{grid-column:1/-1}
 body.popup .ck{padding:5px 3px}
+body.popup .ck .nm,body.popup .ck .v{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 body.popup .hd{margin:2px 0 6px;padding:0 0 6px;gap:10px;justify-content:flex-start;align-items:center}
 body.popup .logo{flex:0 0 38px}
 body.popup #h{

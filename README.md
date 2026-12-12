@@ -28,21 +28,33 @@ It ships as five open-source builds, one per browser family. The complete source
 
 | Build | For | Manifest | Minimum | Package |
 |---|---|---|---|---|
-| **Firefox Full** | Firefox, LibreWolf, Floorp, Waterfox | V2 | Firefox 140 | [`delete-cookies-full-2026.1.1.xpi`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.1/delete-cookies-full-2026.1.1.xpi) (297 KB) |
+| **Firefox Full** | Firefox, LibreWolf, Floorp, Waterfox | V2 | Firefox 140 | [`delete-cookies-full-2026.1.2.xpi`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.2/delete-cookies-full-2026.1.2.xpi) (298 KB) |
 | **Firefox Lite** | same browsers, smaller | V2 | Firefox 140 | [`delete-cookies-lite-2026.1.1.xpi`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.1/delete-cookies-lite-2026.1.1.xpi) (265 KB) |
 | **Firefox for Android** | Firefox for Android | V2 | Firefox for Android 142 | [`delete-cookies-android-2026.1.0.0.xpi`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.0.0/delete-cookies-android-2026.1.0.0.xpi) (153 KB) |
 | **Chrome Full** | Chrome, Edge, Brave, Vivaldi, Opera | V3 | Chrome 120 | [`delete-cookies-chrome-full-2026.1.0.0.zip`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.0.0/delete-cookies-chrome-full-2026.1.0.0.zip) (259 KB) |
 | **Chrome Lite** | same browsers, smaller | V3 | Chrome 120 | [`delete-cookies-chrome-lite-2026.1.0.0.zip`](https://github.com/AhmedRoza/Delete_Cookies/releases/download/v2026.1.0.0/delete-cookies-chrome-lite-2026.1.0.0.zip) (252 KB) |
 
-Each package is attached to the release it shipped in: the two Firefox builds in [v2026.1.1](https://github.com/AhmedRoza/Delete_Cookies/releases/tag/v2026.1.1), the Android and Chrome builds in [v2026.1.0.0](https://github.com/AhmedRoza/Delete_Cookies/releases/tag/v2026.1.0.0). Every release carries an MD5 file, and [`dist/checksums-md5.txt`](https://github.com/AhmedRoza/Delete_Cookies/blob/main/dist/checksums-md5.txt) lists the current five. The Android build carries both modes in one add-on: pick Lite or Full from its settings.
+Each package is attached to the release it shipped in: Firefox Full in [v2026.1.2](https://github.com/AhmedRoza/Delete_Cookies/releases/tag/v2026.1.2), Firefox Lite in [v2026.1.1](https://github.com/AhmedRoza/Delete_Cookies/releases/tag/v2026.1.1), the Android and Chrome builds in [v2026.1.0.0](https://github.com/AhmedRoza/Delete_Cookies/releases/tag/v2026.1.0.0). Every release carries an MD5 file, and [`dist/checksums-md5.txt`](https://github.com/AhmedRoza/Delete_Cookies/blob/main/dist/checksums-md5.txt) lists the current five. The Android build carries both modes in one add-on: pick Lite or Full from its settings.
 
 The Full and Lite builds can be installed side by side. Use one of them on the same site list.
 
-## What's new in 2026.1.1
+## Links
 
-Firefox Full and Firefox Lite are rebuilt in a Victorian printed style: cream paper, ink, engraved rules, brass and oxblood, on the popup and on every settings page. Full also gains a search box over its lists, one rules table, pause, presets, wildcards, statistics, idle cleanup, conflict warnings, a welcome page, a what's-new page, rules as plain text, light and dark themes, a reset that keeps your lists, an undo after a clear, and an English interface. Lite keeps its own smaller set of features. The Android and Chrome builds are unchanged at 2026.1.0.0.
+- [Latest release](../../releases/latest)
+- [All releases](../../releases)
+- [Changelog](CHANGELOG.md)
+- [Checksums](dist/checksums-md5.txt)
+- [Source folders](#repository-layout)
+- [Firefox Add-ons listing](https://addons.mozilla.org/en-US/firefox/addon/delete-cookies-full/)
+- [License](LICENSE)
 
-Full notes in [CHANGELOG.md](CHANGELOG.md) and the [2026.1.1 release](https://github.com/AhmedRoza/Delete_Cookies/releases/tag/v2026.1.1).
+## What's new in 2026.1.2
+
+Firefox Full 2026.1.2 fixes the popup with long cookie names and values: they end in an ellipsis now instead of running past the frame, and the what's-new page takes its version from the manifest, so it can never show an older one. The package is in the [2026.1.2 release](https://github.com/AhmedRoza/Delete_Cookies/releases/tag/v2026.1.2). Firefox Lite stays at 2026.1.1, and the Android and Chrome builds at 2026.1.0.0.
+
+2026.1.1 was the Victorian rebuild: cream paper, ink, engraved rules, brass and oxblood on the popup and on every settings page, with search, one rules table, pause, presets, wildcards, statistics, idle cleanup, conflict warnings, a welcome page, a what's-new page, rules as plain text, light and dark themes, a reset that keeps your lists, an undo after a clear, and an English interface in Full.
+
+Full notes in [CHANGELOG.md](CHANGELOG.md).
 
 ## What each build does
 
@@ -83,14 +95,21 @@ Full notes in [CHANGELOG.md](CHANGELOG.md) and the [2026.1.1 release](https://gi
 
 ## Screenshots
 
+**Firefox Full**
+
 <p align="center">
-  <img src="screenshots/options-full.png" alt="Delete cookies full, settings page" width="62%">
-  <img src="screenshots/popup-full.png" alt="Delete cookies full, toolbar popup with cookie inspector" width="30%">
+  <img src="screenshots/full-settings.png" alt="Firefox Full, settings page" width="62%">
+  <img src="screenshots/full-popup.png" alt="Firefox Full, toolbar popup with the cookie inspector" width="30%">
 </p>
+<p align="center"><em>The settings page, and the toolbar popup with the cookie inspector.</em></p>
+
+**Firefox Lite and Firefox for Android**
+
 <p align="center">
-  <img src="screenshots/options-lite.png" alt="Delete cookies lite, settings page" width="62%">
-  <img src="screenshots/options-android.png" alt="Delete cookies for Android, settings page" width="30%">
+  <img src="screenshots/lite-settings.png" alt="Firefox Lite, settings page" width="62%">
+  <img src="screenshots/android-settings.png" alt="Firefox for Android, settings page" width="30%">
 </p>
+<p align="center"><em>Lite's settings page, and the Android settings page, which carries both modes in one add-on.</em></p>
 
 <p align="center">
   <img src="assets/banner-c.svg" alt="Delete cookies, clearing the cookies of a site" width="100%">
@@ -203,7 +222,7 @@ md5sum -c checksums-md5.txt
 
 ## Version
 
-Current: **2026.1.1** for Firefox Full and Firefox Lite, **2026.1.0.0** for the Android and Chrome builds. See [CHANGELOG.md](CHANGELOG.md) for what changed, and [Releases](../../releases) for the older builds, which stay available.
+Current: **2026.1.2** for Firefox Full, **2026.1.1** for Firefox Lite, **2026.1.0.0** for the Android and Chrome builds. See [CHANGELOG.md](CHANGELOG.md) for what changed, and [Releases](../../releases) for the older builds, which stay available.
 
 ## License
 
